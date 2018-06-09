@@ -38,3 +38,9 @@ A panel holds it's:
 The offset and size are used to define a panel canvas. The panel's canvas is meant to stretch in order to fully contain all the children in the panel. In practice, a panel that is smaller than it's canvas should be scrollable.
 
 A panel is in charge of updating all of it's children, along with drawing them. During the UpdateSetup() phase, the panel is in charge of calling the layout manager to give each children their size and position.
+
+## Layout
+
+A layout has for purpose to give a position and a size to the children inside a panel.
+
+A layout holds only the panel on which it is operating on.
