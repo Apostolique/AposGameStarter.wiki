@@ -8,13 +8,15 @@ A component holds it's:
 
 * position
 * width, height
-* It's preferred width and height. Those might or might not be honored by your layout manager.
+* preferred width and height. Those might or might not be honored by your layout manager.
 * parent (e.g: the panel that contains this component)
 
 1. It has ways to travel to it's neighbors.
 2. It has ways to sink down the chain. e.g: In a hierarchy where a component (1) contains another component (2), we can travel from (1) to (2).
 
 Those last two points are primarily used to facilitate GamePad handling.
+
+Lastly, a component is aware of whether or not it can be focusable, along with whether or not it is currently focused. Normally, a component that doesn't offer any interaction should not be focusable. (e.g: a label)
 
 A component holds it's logic code. There are 3 update phases:
 
