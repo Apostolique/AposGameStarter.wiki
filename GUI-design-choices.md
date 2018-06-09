@@ -18,12 +18,23 @@ Those last two points are primarily used to facilitate GamePad handling.
 
 A component holds it's logic code. There are 3 update phases:
 
-* UpdateSetup(): This is the step where layout managers can update the component's positions and sizes.
-* UpdateInput(): called to process mouse, keyboard, gamepad inputs. Separating this step gives the freedom of freezing inputs on the UI while keeping the UI responsive during animations. To be more precise, if you want to have both an in-game UI and a menu that could be drawn on top, it's nice to be able to disable inputs on the in-game UI and allow interaction on the menu.
-* Update(): The final step in the updating process. This is where everything that doesn't rely on inputs gets updated.
+1. UpdateSetup(): This is the step where layout managers can update the component's positions and sizes.
+2. UpdateInput(): called to process mouse, keyboard, gamepad inputs. Separating this step gives the freedom of freezing inputs on the UI while keeping the UI responsive during animations. To be more precise, if you want to have both an in-game UI and a menu that could be drawn on top, it's nice to be able to disable inputs on the in-game UI and allow interaction on the menu.
+3. Update(): The final step in the updating process. This is where everything that doesn't rely on inputs gets updated.
 
 A component is also in charge of drawing itself. The component is given a spritebatch along with a clipping rectangle in which it should draw itself. The component must never draw outside the clipping rectangle.
 
 ## Panel
 
-A Panel is a container that can hold multiple components.
+A panel is a container that can hold multiple components.
+
+A panel holds it's:
+
+* children
+* layout manager
+* offset
+* size
+
+The offset and size are used to define a panel canvas. The panel's canvas is meant to stretch in order to fully contain all the children in the panel. In practice, a panel that is smaller than it's canvas should be scrollable.
+
+A panel is in charge of updating all of it's children, along with drawing them. During the UpdateSetup() phase, the panel is in charge of calling the layout manager to give each children their size and position.
