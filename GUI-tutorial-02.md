@@ -13,9 +13,8 @@ Give it a Layout:
 You can give it a position and a size with:
 
     container.Position = new Point(20, 30);
-    container.Size = new Point(200, 300);
-
-Note: Size is actually of type _Size2_. This type comes from MonoGame.Extended.
+    container.Width = 200;
+    container.Height = 300;
 
 Now you can add some Labels to the Panel:
 
