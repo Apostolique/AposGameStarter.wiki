@@ -20,4 +20,8 @@ For a Label, those functions won't do anything, but it's good to know that they 
 
 And in the draw loop:
 
+    s.Begin();
     Hello.Draw(s, new Rectangle(Hello.Left, Hello.Top, Hello.Width, Hello.Height));
+    s.End();
+
+The variable _s_ is a spritebatch.
