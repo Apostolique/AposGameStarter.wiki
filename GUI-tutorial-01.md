@@ -21,5 +21,5 @@ For a Label, those functions won't do anything, but it's good to know that they 
 And in the draw loop:
 
     spriteBatch.Begin();
-    hello.Draw(s, new Rectangle(hello.Left, hello.Top, hello.Width, hello.Height));
+    hello.Draw(s);
     spriteBatch.End();
