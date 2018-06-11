@@ -33,5 +33,5 @@ The UpdateSetup() calls the Layout to position the labels.
 And in the draw loop:
 
     spritebatch.Begin();
-    container.Draw(s, new Rectangle(container.Left, container.Top, container.Width, container.Height));
+    container.Draw(s);
     spritebatch.End();
